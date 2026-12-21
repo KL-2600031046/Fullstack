@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fleet Overview</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #071121;
+    color: #e5edf8;
+    padding: 14px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #94a9c4;
+    font-size: 18px;
+}
+
+.live {
+    background: #103b35;
+    color: #34d399;
+    padding: 13px 18px;
+    border-radius: 25px;
+    font-size: 13px;
+}
+
+.dashboard {
+    background: #152640;
+    border: 1px solid #30435e;
+    border-radius: 16px;
+    padding: 28px;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+h2 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.top p {
+    color: #94a9c4;
+}
+
+input {
+    background: #091526;
+    border: 1px solid #30435e;
+    border-radius: 9px;
+    padding: 14px;
+    color: white;
+    font-size: 16px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    color: #94a9c4;
+    text-align: left;
+    padding: 16px;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+td {
+    padding: 18px 16px;
+    border-bottom: 1px solid #30435e;
+    font-size: 15px;
+}
+
+tbody tr:first-child {
+    background: #25476b;
+    border-top: 1px solid #60a5fa;
+    border-bottom: 1px solid #60a5fa;
+}
+
+tbody tr:hover {
+    background: #25476b;
+}
+
+.online {
+    color: #34d399;
+    font-weight: bold;
+}
+
+@media(max-width: 800px) {
+    .dashboard {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 850px;
+    }
+
+    .top {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    header {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>Fleet Overview</h1>
+        <p>Monitor all campus rover activities.</p>
+    </div>
+
+    <span class="live">● LIVE MONITORING</span>
+</header>
+
+<div class="dashboard">
+
+    <div class="top">
+        <div>
+            <h2>Fleet Management</h2>
+            <p>Campus rover information</p>
+        </div>
+
+        <input type="text" id="search"
+        placeholder="Search rover or zone...">
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Rover ID</th>
+                <th>Zone</th>
+                <th>Status</th>
+                <th>Battery</th>
+                <th>Temperature</th>
+                <th>Sonar Distance</th>
+                <th>Speed</th>
+            </tr>
+        </thead>
+
+        <tbody id="roverData">
+
+            <tr>
+                <td>R-01</td>
+                <td>Library</td>
+                <td class="online">Online</td>
+                <td>92%</td>
+                <td>32.0°C</td>
+                <td>120 cm</td>
+                <td>1.2 m/s</td>
+            </tr>
+
+            <tr>
+                <td>R-02</td>
+                <td>Admin Block</td>
+                <td class="online">Online</td>
+                <td>78%</td>
+                <td>35.0°C</td>
+                <td>95 cm</td>
+                <td>0.9 m/s</td>
+            </tr>
+
+            <tr>
+                <td>R-03</td>
+                <td>R&D Block</td>
+                <td class="online">Online</td>
+                <td>65%</td>
+                <td>38.0°C</td>
+                <td>140 cm</td>
+                <td>1.5 m/s</td>
+            </tr>
+
+            <tr>
+                <td>R-04</td>
+                <td>Hostel Gate</td>
+                <td class="online">Online</td>
+                <td>84%</td>
+                <td>33.0°C</td>
+                <td>110 cm</td>
+                <td>1.1 m/s</td>
+            </tr>
+
+            <tr>
+                <td>R-05</td>
+                <td>Food Court</td>
+                <td class="online">Online</td>
+                <td>48%</td>
+                <td>41.0°C</td>
+                <td>75 cm</td>
+                <td>0.7 m/s</td>
+            </tr>
+
+            <tr>
+                <td>R-06</td>
+                <td>Sports Arena</td>
+                <td class="online">Online</td>
+                <td>89%</td>
+                <td>31.0°C</td>
+                <td>160 cm</td>
+                <td>1.3 m/s</td>
+            </tr>
+
+        </tbody>
+    </table>
+</div>
+
+<script>
+document.getElementById("search").addEventListener("input", function() {
+
+    let value = this.value.toLowerCase();
+
+    document.querySelectorAll("#roverData tr").forEach(row => {
+
+        row.style.display =
+        row.innerText.toLowerCase().includes(value) ? "" : "none";
+
+    });
+
+});
+</script>
+
+</body>
+</html>

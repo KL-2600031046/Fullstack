@@ -1,0 +1,16 @@
+index.html
+</header>
+<main class="page">
+<!-- all dashboard sections go here -->
+</main>
+index.html (inside main)
+<section class="kpi-grid">
+<article class="kpi-card">
+<span>ROVERS ONLINE</span>
+ <h2 id="online-count">6 / 6</h2>
+<p>Active rover units</p>
+</article>
+<!-- three more cards, same shape -->
+<!– Prepare as per the right side given 
+info-->
+</section>
